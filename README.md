@@ -7,6 +7,7 @@ A classic 2D arcade Pong-style game built with **Godot Engine 4.5**. This projec
   <img src="screenshots/gameplay.png" alt="Gameplay Screenshot" width="33%">
   <img src="screenshots/loose.png" alt="Gameplay Screenshot" width="33%">
 </p>
+
 ## 🎮 Features
 
 - **Single Player Mode:** Play against an automated CPU opponent.
