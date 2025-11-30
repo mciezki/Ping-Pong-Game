@@ -1,0 +1,113 @@
+[gd_scene load_steps=5 format=3 uid="uid://dq0s8p2vwp1yn"]
+
+[ext_resource type="Script" uid="uid://omo51xibhr43" path="res://scripts/menu.gd" id="1_yqeox"]
+[ext_resource type="Script" uid="uid://b405okw06i7gm" path="res://scripts/menu-background.gd" id="2_vjb58"]
+
+[sub_resource type="Gradient" id="Gradient_vjb58"]
+colors = PackedColorArray(0.60227513, 0.33828852, 0.52835846, 1, 0.20236915, 0.010837192, 0.21019992, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_con2f"]
+gradient = SubResource("Gradient_vjb58")
+
+[node name="Menu" type="CanvasLayer"]
+process_mode = 3
+layer = 5
+script = ExtResource("1_yqeox")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_vjb58")
+
+[node name="TextureRect" type="TextureRect" parent="Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_con2f")
+
+[node name="BackgroundColors" type="Control" parent="Control"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Control/BackgroundColors"]
+layout_mode = 0
+offset_left = -252.0
+offset_top = -416.0
+offset_right = -52.0
+offset_bottom = -48.0
+color = Color(0.22352941, 0.02745098, 0.22745098, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="Control/BackgroundColors"]
+layout_mode = 0
+offset_left = 108.0
+offset_top = -184.0
+offset_right = 324.0
+offset_bottom = 88.0
+color = Color(0.50980395, 0.2627451, 0.45490196, 1)
+
+[node name="ColorRect3" type="ColorRect" parent="Control/BackgroundColors"]
+layout_mode = 0
+offset_left = -308.0
+offset_top = 144.0
+offset_right = 20.0
+offset_bottom = 472.0
+color = Color(0.26666668, 0.0627451, 0.25882354, 1)
+
+[node name="Interface" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Interface"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -114.5
+offset_top = 125.0
+offset_right = 114.5
+offset_bottom = 192.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 48
+text = "Ping Pong"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="Interface"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -23.0
+offset_top = -15.5
+offset_right = 23.0
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+text = "Start"
+
+[connection signal="pressed" from="Interface/Button" to="." method="_on_button_pressed"]

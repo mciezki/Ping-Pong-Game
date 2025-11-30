@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3 uid="uid://cfaxfasvurx7n"]
+
+[ext_resource type="Script" uid="uid://c7o4kbg80ixw1" path="res://scripts/enemy.gd" id="1_7p1mj"]
+
+[node name="Enemy" type="CharacterBody2D"]
+collision_mask = 6
+motion_mode = 1
+script = ExtResource("1_7p1mj")
+
+[node name="Polygon2D" type="Polygon2D" parent="."]
+color = Color(0.7176471, 0.050980393, 0, 1)
+polygon = PackedVector2Array(152, 0, 240, 0, 240, 16, 152, 16)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(152, 0, 152, 16, 181, 19, 194, 23, 207, 19, 240, 16, 240, 0)

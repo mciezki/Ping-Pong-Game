@@ -1,0 +1,19 @@
+[gd_scene load_steps=2 format=3 uid="uid://336np5400fsf"]
+
+[ext_resource type="Script" uid="uid://c7sw3siqntmsd" path="res://scripts/padle.gd" id="1_uhy06"]
+
+[node name="Padle" type="CharacterBody2D"]
+collision_mask = 6
+motion_mode = 1
+platform_on_leave = 2
+script = ExtResource("1_uhy06")
+
+[node name="Polygon2D" type="Polygon2D" parent="."]
+position = Vector2(32, 0)
+color = Color(0.60901344, 0.00032623022, 0.62372524, 1)
+antialiased = true
+polygon = PackedVector2Array(128, 632, 128, 648, 216, 648, 216, 632)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+build_mode = 1
+polygon = PackedVector2Array(160, 632, 160, 648, 248, 648, 248, 632, 214, 629, 203, 627, 192, 629)
